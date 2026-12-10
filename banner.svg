@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300">
+  <defs>
+    
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.06" />
+    </pattern>
+  </defs>
+
+  
+  <rect width="1200" height="300" fill="#0d0f12" />
+  <rect width="1200" height="300" fill="url(#dotGrid)" />
+
+  
+  <g transform="translate(291, 82) scale(1.35)">
+
+    
+    <g transform="translate(-14, 0)">
+      <polygon points="50,8 86,29 86,71 50,92 14,71 14,29" fill="none" stroke="#ffffff" stroke-width="5" stroke-linejoin="miter" />
+      <rect x="30" y="30" width="9" height="40" fill="#ffffff" />
+      <rect x="61" y="30" width="9" height="40" fill="#ffffff" />
+      <polygon points="30,30 39,30 70,70 61,70" fill="#3b82f6" />
+    </g>
+
+    
+    <path transform="translate(94, 0)" fill="#ffffff" fill-rule="evenodd" d="M 14,15 L 42,15 L 56,29 L 56,71 L 42,85 L 14,85 L 0,71 L 0,29 Z
+             M 19,27 L 37,27 L 44,34 L 44,66 L 37,73 L 19,73 L 12,66 L 12,34 Z" />
+
+    
+    <polygon transform="translate(168, 0)" fill="#ffffff" points="0,15 13,15 30,68 47,15 60,15 36,85 24,85" />
+
+    
+    <g transform="translate(250, 0)">
+      
+      <path fill="#ffffff" fill-rule="evenodd" d="M 24,15 L 36,15 L 60,85 L 47,85 L 40,64 L 20,64 L 13,85 L 0,85 Z
+               M 30,31 L 23,53 L 37,53 Z" />
+
+      
+      <g transform="translate(78, 0)" fill="#ffffff">
+        <rect x="0" y="15" width="12" height="70" />
+        <polygon points="12,46 43,15 58,15 26,48 58,85 43,85 12,52" />
+      </g>
+
+      
+      <g transform="translate(154, 55)">
+        <rect x="0" y="0" width="54" height="30" rx="3" fill="none" stroke="#3b82f6" stroke-width="2.5" />
+        <text x="27" y="21.5" text-anchor="middle" font-family="&#39;Space Grotesk&#39;, &#39;JetBrains Mono&#39;, system-ui, sans-serif" font-size="18" font-weight="700" letter-spacing="1.5" fill="#3b82f6">3D</text>
+      </g>
+    </g>
+
+  </g>
+
+  
+  <text x="40" y="272" font-family="&#39;JetBrains Mono&#39;, &#39;Fira Code&#39;, monospace" font-size="13" letter-spacing="2" fill="#475569">@novak3d.lab</text>
+
+  <text x="1160" y="272" text-anchor="end" font-family="&#39;JetBrains Mono&#39;, &#39;Fira Code&#39;, monospace" font-size="13" letter-spacing="2.5" fill="#64748b">NOT ONLY VISUAL, ALSO KINEMATIC.</text>
+</svg>
