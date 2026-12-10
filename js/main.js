@@ -1,6 +1,6 @@
 (() => {
   const d = document, $ = (id) => d.getElementById(id), qs = (e, s) => e.querySelector(s), qa = (s) => d.querySelectorAll(s), on = (e, k, f) => e?.addEventListener(k, f);
-  const btn = $("lang-toggle"), esT = d.title, enT = qs(d, ".legal-main") ? "Legal notice — NOVAK3D" : "NOVAK3D — Custom 3D printing and design";
+  const btn = $("lang-toggle"), esT = d.title, enT = qs(d, ".legal-main") ? "Legal notice — NOVAK3D" : "NOVAK3D — Custom 3D design and printing";
   const swaps = [];
   qa("[data-en]").forEach((e) => swaps.push([e, 0, e.textContent, e.dataset.en]));
   qa("[data-page-link]").forEach((e) => {
@@ -8,7 +8,7 @@
     swaps.push([e, "href", h, `${h}?lang=en`]);
   });
   qa("[data-href-en]").forEach((e) => swaps.push([e, "href", e.getAttribute("href"), e.dataset.hrefEn]));
-  qa("[data-label-en]").forEach((e) => swaps.push([e, "aria-label", e.ariaLabel, e.dataset.labelEn]));
+  qa("[data-label-en]").forEach((e) => swaps.push([e, "aria-label", e.getAttribute("aria-label"), e.dataset.labelEn]));
 
   let cur = "es";
   const setLang = (lang, save) => {
@@ -30,7 +30,9 @@
   setLang(p === "en" || p === "es" ? p : b.startsWith("en") ? "en" : "es", false);
   on(btn, "click", () => setLang(cur === "es" ? "en" : "es", true));
 
-  const dlg = $("lightbox"), dImg = $("lightbox-img"), lock = (v) => d.body.classList.toggle("is-locked", v);
+  const dlg = $("lightbox");
+  if (!dlg) return;
+  const dImg = $("lightbox-img"), lock = (v) => d.body.classList.toggle("is-locked", v);
   let last = null;
   on($("lightbox-close"), "click", () => dlg.close());
   on(dlg, "click", (e) => e.target === dlg && dlg.close());
@@ -44,22 +46,22 @@
   qa(".work-card").forEach((fig) => {
     const m = qs(fig, ".work-media"), img = m && qs(m, "img");
     if (!img) return;
+    const txt = (s) => qs(fig, s)?.textContent || "";
     const miss = () => fig.classList.add("is-missing");
     const ready = () => {
-      if (fig.classList.contains("is-missing") || qs(m, "button")) return;
-      const b = d.createElement("button"), t = qs(fig, ".work-title")?.textContent || "";
+      if (qs(m, "button")) return;
+      const b = d.createElement("button");
       b.type = "button";
       b.className = "work-trigger";
-      b.ariaLabel = t || img.alt || "NOVAK3D";
+      b.ariaLabel = txt(".work-title") || img.alt || "NOVAK3D";
       m.insertBefore(b, img);
       b.appendChild(img);
       on(b, "click", () => {
-        if (!dlg?.showModal) return;
         last = b;
         dImg.src = img.currentSrc || img.src;
         dImg.alt = img.alt;
-        $("lightbox-title").textContent = t;
-        $("lightbox-tag").textContent = qs(fig, ".work-tag")?.textContent || "";
+        $("lightbox-title").textContent = txt(".work-title");
+        $("lightbox-tag").textContent = txt(".work-tag");
         lock(true);
         dlg.showModal();
       });
