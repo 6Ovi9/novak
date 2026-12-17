@@ -1,15 +1,12 @@
 (() => {
   const d = document, $ = (id) => d.getElementById(id), qs = (e, s) => e.querySelector(s), qa = (s) => d.querySelectorAll(s), on = (e, k, f) => e?.addEventListener(k, f);
-  const btn = $("lang-toggle"), esT = d.title, enT = qs(d, ".legal-main") ? "Legal notice — NOVAK3D" : "NOVAK3D — Custom 3D design and printing";
+  const btn = $("lang-toggle"), esT = d.title, enT = d.documentElement.dataset.titleEn || esT;
   const swaps = [];
   qa("[data-en]").forEach((e) => swaps.push([e, 0, e.textContent, e.dataset.en]));
-  qa("[data-page-link]").forEach((e) => {
-    const h = e.getAttribute("href");
-    swaps.push([e, "href", h, `${h}?lang=en`]);
-  });
-  qa("[data-href-en]").forEach((e) => swaps.push([e, "href", e.getAttribute("href"), e.dataset.hrefEn]));
-  qa("[data-label-en]").forEach((e) => swaps.push([e, "aria-label", e.getAttribute("aria-label"), e.dataset.labelEn]));
-
+  qa("[data-page-link]").forEach((e) => { const h = e.getAttribute("href"); swaps.push([e, "href", h, h + "?lang=en"]); });
+  [["[data-href-en]", "href", "hrefEn"], ["[data-label-en]", "aria-label", "labelEn"]].forEach(([s, a, k]) =>
+    qa(s).forEach((e) => swaps.push([e, a, e.getAttribute(a), e.dataset[k]]))
+  );
   let cur = "es";
   const setLang = (lang, save) => {
     cur = lang === "en" ? "en" : "es";
@@ -24,12 +21,11 @@
     }
     if (save) history.replaceState(null, "", location.pathname + (en ? "?lang=en" : "") + location.hash);
   };
-
   const p = new URLSearchParams(location.search).get("lang");
   const b = (navigator.languages?.[0] || navigator.language || "es").toLowerCase();
-  setLang(p === "en" || p === "es" ? p : b.startsWith("en") ? "en" : "es", false);
+  const bot = /bot|crawl|spider|slurp|google|bing|whatsapp/i.test(navigator.userAgent);
+  setLang(p === "en" || p === "es" ? p : !bot && b.startsWith("en") ? "en" : "es", false);
   on(btn, "click", () => setLang(cur === "es" ? "en" : "es", true));
-
   const dlg = $("lightbox");
   if (!dlg) return;
   const dImg = $("lightbox-img"), lock = (v) => d.body.classList.toggle("is-locked", v);
@@ -42,7 +38,6 @@
     last?.focus();
     last = null;
   });
-
   qa(".work-card").forEach((fig) => {
     const m = qs(fig, ".work-media"), img = m && qs(m, "img");
     if (!img) return;

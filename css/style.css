@@ -1,34 +1,7 @@
-@font-face {
-  font-family: "Space Grotesk";
-  src: url("../fonts/space-grotesk-latin-400-normal.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Space Grotesk";
-  src: url("../fonts/space-grotesk-latin-500-normal.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Space Grotesk";
-  src: url("../fonts/space-grotesk-latin-700-normal.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "JetBrains Mono";
-  src: url("../fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
+@font-face { font-family: "Space Grotesk"; src: url("../fonts/space-grotesk-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("../fonts/space-grotesk-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("../fonts/space-grotesk-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 
 :root {
   --bg: #0d0f12;
@@ -53,7 +26,7 @@ html {
   overflow-x: clip;
   scroll-behavior: smooth;
   scroll-padding-top: 72px;
-  background-color: var(--bg);
+  background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
   line-height: 1.5;
@@ -62,7 +35,7 @@ html {
 
 body {
   margin: 0;
-  background-color: var(--bg);
+  background: var(--bg);
 }
 
 body.is-locked {
@@ -84,7 +57,7 @@ body.is-locked {
   min-height: 48px;
   padding: 10px 16px;
   border-radius: 6px;
-  background-color: var(--accent);
+  background: var(--accent);
   color: var(--bg);
   font-weight: 700;
   text-decoration: none;
@@ -98,23 +71,19 @@ body.is-locked {
   width: 100%;
   max-width: 1080px;
   margin-inline: auto;
-  padding-left: max(20px, env(safe-area-inset-left));
-  padding-right: max(20px, env(safe-area-inset-right));
+  padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right));
 }
 
-/* Header & navigation */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: var(--bg);
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
   padding-top: env(safe-area-inset-top);
 }
 
-.navbar,
-.legal-bar,
-.footer-row {
+.navbar, .legal-bar, .footer-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -144,7 +113,6 @@ body.is-locked {
   gap: 12px;
 }
 
-/* Interactive links */
 .nav-link,
 .footer-legal,
 .legal-back,
@@ -195,11 +163,16 @@ body.is-locked {
   color: var(--text);
 }
 
-/* Buttons */
+.btn,
+.lightbox-close,
 .lang-btn:not([hidden]) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
+}
+
+.lang-btn:not([hidden]) {
   min-height: 44px;
   min-width: 44px;
   padding: 0 10px;
@@ -209,7 +182,6 @@ body.is-locked {
   color: var(--text-2);
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  cursor: pointer;
   transition: border-color 150ms ease, color 150ms ease;
 }
 
@@ -219,9 +191,6 @@ body.is-locked {
 }
 
 .btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   min-height: 48px;
   padding: 12px 20px;
   border-radius: 6px;
@@ -229,18 +198,17 @@ body.is-locked {
   font-size: 1rem;
   font-weight: 700;
   text-decoration: none;
-  cursor: pointer;
   transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
 }
 
 .btn-primary {
-  background-color: var(--accent);
+  background: var(--accent);
   color: var(--bg);
   border: 1px solid transparent;
 }
 
 .btn-primary:hover {
-  background-color: var(--accent-hover);
+  background: var(--accent-hover);
 }
 
 .btn-secondary {
@@ -250,7 +218,8 @@ body.is-locked {
 }
 
 .btn-secondary:hover,
-.lightbox-close:hover {
+.lightbox-close:hover,
+.faq-item:hover {
   border-color: var(--text-2);
 }
 
@@ -260,7 +229,6 @@ body.is-locked {
   font-size: 0.9375rem;
 }
 
-/* Hero */
 .hero {
   padding-block: 36px 52px;
 }
@@ -280,8 +248,9 @@ body.is-locked {
 }
 
 .hero h1 {
-  margin: 28px 0 10px;
-  font-size: clamp(1.75rem, 4.8vw, 2.75rem);
+  margin: 28px 0 12px;
+  max-width: 24ch;
+  font-size: clamp(1.625rem, 4.4vw, 2.625rem);
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.02em;
@@ -289,25 +258,20 @@ body.is-locked {
 
 .hero-sub {
   margin: 0 0 28px;
+  max-width: 62ch;
   color: var(--text-2);
-  font-size: clamp(1.0625rem, 2.2vw, 1.25rem);
+  font-size: clamp(1rem, 2.1vw, 1.1875rem);
 }
 
-.cta-group {
+.cta-group, .faq-list, .footer-inner, .contact-direct, .work-card, .lightbox-body, .error-main {
   display: flex;
   flex-direction: column;
+}
+
+.cta-group, .faq-list, .footer-inner, .lightbox-body {
   gap: 12px;
 }
 
-.hero-tags {
-  margin: 20px 0 0;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  color: var(--text-2);
-}
-
-/* Sections & cards */
 .section,
 .site-footer,
 .legal-block {
@@ -343,24 +307,17 @@ body.is-locked {
 }
 
 .card {
-  background-color: var(--surface);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 22px;
-}
-
-.card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
 }
 
 .card-icon {
   display: block;
   width: 28px;
   height: 28px;
+  margin-bottom: 14px;
   color: var(--accent);
 }
 
@@ -375,13 +332,13 @@ body.is-locked {
 
 .card p,
 .step p,
-.legal-block p {
+.legal-block p,
+.faq-item p {
   margin: 0;
   color: var(--text-2);
   font-size: 0.9375rem;
 }
 
-/* Projects gallery */
 .works-grid {
   display: flex;
   gap: 14px;
@@ -389,8 +346,7 @@ body.is-locked {
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scroll-padding-left: max(20px, env(safe-area-inset-left));
-  margin-left: calc(-1 * max(20px, env(safe-area-inset-left)));
-  margin-right: calc(-1 * max(20px, env(safe-area-inset-right)));
+  margin-inline: calc(-1 * max(20px, env(safe-area-inset-left))) calc(-1 * max(20px, env(safe-area-inset-right)));
   padding-left: max(20px, env(safe-area-inset-left));
   padding-block: 4px;
   scrollbar-width: none;
@@ -410,15 +366,13 @@ body.is-locked {
   scroll-snap-align: start;
   position: relative;
   margin: 0;
-  display: flex;
-  flex-direction: column;
   gap: 10px;
 }
 
 .work-media {
   aspect-ratio: 4 / 3;
   width: 100%;
-  background-color: var(--surface);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 8px;
   display: flex;
@@ -503,8 +457,7 @@ body.is-locked {
   overflow-wrap: anywhere;
 }
 
-.work-tag,
-.card-tag {
+.work-tag {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   letter-spacing: 0.04em;
@@ -512,9 +465,8 @@ body.is-locked {
   overflow-wrap: anywhere;
 }
 
-/* Lightbox */
 dialog.lightbox {
-  background-color: var(--surface);
+  background: var(--surface);
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -525,14 +477,11 @@ dialog.lightbox {
 }
 
 dialog.lightbox::backdrop {
-  background-color: rgba(13, 15, 18, 0.86);
+  background: rgba(13, 15, 18, 0.86);
 }
 
 .lightbox-body {
   padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
 }
 
 .lightbox-header {
@@ -541,9 +490,6 @@ dialog.lightbox::backdrop {
 }
 
 .lightbox-close {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   min-height: 48px;
   min-width: 48px;
   padding: 0 16px;
@@ -554,7 +500,6 @@ dialog.lightbox::backdrop {
   font-family: var(--font-sans);
   font-size: 0.9375rem;
   font-weight: 500;
-  cursor: pointer;
   transition: border-color 150ms ease;
 }
 
@@ -565,10 +510,9 @@ dialog.lightbox::backdrop {
   max-height: calc(100dvh - 200px);
   object-fit: contain;
   border-radius: 4px;
-  background-color: var(--bg);
+  background: var(--bg);
 }
 
-/* Process, contact & footer */
 .steps-grid {
   gap: 28px;
 }
@@ -581,10 +525,51 @@ dialog.lightbox::backdrop {
   color: var(--accent);
 }
 
+.faq-list {
+  max-width: 780px;
+}
+
+.faq-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: border-color 150ms ease;
+}
+
+.faq-item summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
+  padding: 14px 18px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 1.125rem;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-item p {
+  padding: 0 18px 18px;
+}
+
 .contact-direct {
   margin: 20px 0 0;
-  display: flex;
-  flex-direction: column;
   gap: 4px;
   font-family: var(--font-mono);
   font-size: 0.8125rem;
@@ -593,14 +578,7 @@ dialog.lightbox::backdrop {
 }
 
 .site-footer {
-  padding-top: 28px;
-  padding-bottom: calc(28px + env(safe-area-inset-bottom));
-}
-
-.footer-inner {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  padding-block: 28px calc(28px + env(safe-area-inset-bottom));
 }
 
 .footer-tagline {
@@ -611,19 +589,24 @@ dialog.lightbox::backdrop {
   opacity: 0.85;
 }
 
-/* Legal notice page */
 .legal-main {
   max-width: 720px;
-  padding-top: 28px;
-  padding-bottom: calc(56px + env(safe-area-inset-bottom));
+  padding-block: 28px calc(56px + env(safe-area-inset-bottom));
+}
+
+.error-main {
+  min-height: 100dvh;
+  max-width: 540px;
+  padding-block: 36px;
+  justify-content: center;
 }
 
 .legal-bar {
   margin-bottom: 24px;
 }
 
-.legal-main h1 {
-  margin: 0 0 24px;
+.legal-main h1, .error-main h1 {
+  margin: 0 0 22px;
   font-size: clamp(1.625rem, 4vw, 2.25rem);
   font-weight: 700;
   line-height: 1.2;
@@ -703,6 +686,7 @@ dialog.lightbox::backdrop {
   .lang-btn,
   .work-media,
   .lightbox-close,
+  .faq-item,
   .contact-direct a,
   .footer-legal,
   .legal-back {
