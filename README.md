@@ -7,9 +7,12 @@ Landing estática lista para GitHub Pages (sin build ni dependencias externas). 
 1. El contenido de esta carpeta `web/` vive en la raíz de la rama `main` de `https://github.com/6Ovi9/novak` con dominio personalizado `novak3d.tech` (`CNAME`).
 2. En **Settings → Pages**: rama `main` / `/ (root)` y **Enforce HTTPS** activado.
 
-## 2. Placeholders por rellenar (`#proyectos`)
+## 2. Activar la galería de «Proyectos» cuando tengas las fotos
 
-- En `index.html` (sección `#proyectos`, 6 figuras):
+La sección `#proyectos` y su enlace en la barra superior tienen puesto el atributo `hidden` para no mostrar huecos vacíos en producción. Cuando añadas tus fotos en `img/`:
+
+1. En `index.html`, quita `hidden` del enlace `<a class="nav-link" href="#proyectos" hidden ...>` y de `<section id="proyectos" class="section container" hidden ...>`.
+2. En las figuras de `#proyectos`:
   - Cambiar `src="img/trabajo-N.jpg"` por el archivo `.webp` descriptivo (ej. `img/soporte-impresion-3d-pla-cf.webp`).
   - Rellenar `alt` descriptivo (ej. `alt="Soporte técnico impreso en 3D en PLA-CF a medida"`).
   - Rellenar `[TÍTULO DE LA PIEZA]` y `[MATERIAL · TIPO]` (ej. `PLA-CF · MECÁNICA`).

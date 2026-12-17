@@ -72,34 +72,18 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "¿Puedo encargarte una pieza rota si no tengo el archivo 3D?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Sí. Con unas fotos claras y las medidas principales (o viendo la pieza en persona en Alcalá de Henares) la dibujo en CAD antes de imprimirla."
-            }
-          },
-          {
-            "@type": "Question",
             "name": "¿Qué diferencia hay entre PLA, PETG, fibra de carbono y resina?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "El PLA va bien para cajas, soportes y figuras de interior. El PETG aguanta mejor golpes y calor moderado. Con PLA-CF y PETG-CF (fibra de carbono) la pieza gana rigidez y queda mate sin que apenas se vean las capas; pronto sumaré también ASA y ABS con impresora cerrada. La resina la uso para miniaturas y piezas diminutas."
+              "text": "El PLA va bien para cajas, soportes y figuras de interior. El PETG aguanta mejor golpes y calor moderado. Con PLA-CF y PETG-CF (fibra de carbono) la pieza gana rigidez y queda mate sin que apenas se vean las capas. La resina la uso para miniaturas y piezas diminutas."
             }
           },
           {
             "@type": "Question",
-            "name": "¿Qué archivos aceptas y cuánto tardas?",
+            "name": "¿Cuánto tarda en estar lista una pieza y de qué depende el precio?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Si ya tienes modelo 3D, mejor en STL, 3MF o STEP. Te doy presupuesto en menos de 48 horas y suelo tener la pieza lista en pocos días según el tamaño."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Haces envíos fuera de Alcalá de Henares?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Sí. En Alcalá de Henares entrego en mano sin coste extra, y al resto de Madrid o de España envío por paquetería bien protegido."
+              "text": "El precio depende del tiempo de máquina, el material y de si ya traes el modelo 3D o tengo que dibujarlo. Las piezas pequeñas o medianas suelen estar listas entre 2 y 4 días desde que confirmas el presupuesto."
             }
           }
         ]
@@ -120,7 +104,7 @@
         <img src="icon.svg" alt="NOVAK3D" width="32" height="32">
       </a>
       <div class="nav-actions">
-        <a class="nav-link" href="#proyectos" data-en="Projects">Proyectos</a>
+        <a class="nav-link" href="#proyectos" hidden data-en="Projects">Proyectos</a>
         <a class="btn btn-primary btn-sm" href="#contacto" data-en="Contact">Contacto</a>
       </div>
     </nav>
@@ -134,7 +118,7 @@
       </picture>
 
       <h1 id="hero-titulo" data-en="Custom 3D printing and CAD design in Alcalá de Henares.">Impresión 3D y diseño CAD a medida en Alcalá de Henares.</h1>
-      <p class="hero-sub" data-en="Send me your file ready to print, or photos with dimensions and I'll model it from scratch. Local pickup in Alcalá and shipping across Spain.">Mándame tu archivo listo para imprimir, o unas fotos con medidas y te dibujo la pieza desde cero. Entrega en mano en Alcalá y envíos a toda España.</p>
+      <p class="hero-sub" data-en="Send me your file ready to print, or photos with measurements and I'll model the part from scratch.">Mándame tu archivo listo para imprimir, o unas fotos con medidas y te dibujo la pieza desde cero.</p>
 
       <div class="cta-group">
         <a class="btn btn-primary" href="https://ig.me/m/novak3d.lab" target="_blank" rel="noopener" data-en="Message on Instagram">Escribir por Instagram</a>
@@ -171,8 +155,8 @@
             <path d="M3 11h2"/>
             <path d="M3 15h2"/>
           </svg>
-          <h3 data-en="CAD design and broken parts">Diseño CAD y piezas rotas</h3>
-          <p data-en="Broke a plastic part that isn't sold separately, or only have a sketch? I take the measurements and model it from scratch.">¿Se te ha roto un plástico que no venden suelto o solo tienes un boceto? Tomo las medidas y te lo dibujo desde cero.</p>
+          <h3 data-en="CAD design from scratch">Diseño CAD desde cero</h3>
+          <p data-en="Broke a plastic part that isn't sold separately, or only have a sketch? I take the measurements and model it.">¿Se te ha roto un plástico que no venden suelto o solo tienes un boceto? Tomo las medidas y te lo dibujo.</p>
         </article>
 
         <article class="card">
@@ -187,7 +171,8 @@
       </div>
     </section>
 
-    <section id="proyectos" class="section container" aria-labelledby="proyectos-titulo">
+    <!-- Quitar el atributo hidden (y el del enlace Proyectos en el menú) al subir las fotos -->
+    <section id="proyectos" class="section container" hidden aria-labelledby="proyectos-titulo">
       <h2 id="proyectos-titulo" data-en="Projects">Proyectos</h2>
       <svg hidden aria-hidden="true">
         <symbol id="ico-img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -295,19 +280,19 @@
         <div class="step">
           <span class="step-num">01</span>
           <h3 data-en="Your file or idea">Tu archivo o idea</h3>
-          <p data-en="Send me the STL, 3MF or STEP, or a few photos with measurements if I need to model it.">Pásame el STL, 3MF o STEP, o unas fotos con medidas si hay que dibujarlo.</p>
+          <p data-en="Send me the STL, 3MF or STEP, or a couple of photos with the main dimensions.">Pásame el STL, 3MF o STEP, o un par de fotos con las medidas principales.</p>
         </div>
 
         <div class="step">
           <span class="step-num">02</span>
           <h3 data-en="Price before printing">Precio antes de imprimir</h3>
-          <p data-en="We pick the material and I give you a fixed price and turnaround within 48 hours.">Elijo contigo el material y te doy precio cerrado y plazo en menos de 48 h.</p>
+          <p data-en="I advise on the material and give you a fixed quote within 48 hours.">Te aconsejo con el material y te doy presupuesto cerrado en menos de 48 h.</p>
         </div>
 
         <div class="step">
           <span class="step-num">03</span>
           <h3 data-en="Alcalá or shipping">Alcalá o envío</h3>
-          <p data-en="I hand it over cleaned of supports in Alcalá de Henares, or ship it anywhere in Spain.">Te la entrego en mano limpia de soportes en Alcalá de Henares, o te la envío a cualquier parte de España.</p>
+          <p data-en="Free handoff in Alcalá de Henares, or protected shipping anywhere in Spain.">Entrega en mano sin coste en Alcalá de Henares, o envío protegido al resto de España.</p>
         </div>
       </div>
     </section>
@@ -316,23 +301,13 @@
       <h2 id="faq-titulo" data-en="Frequently asked questions">Preguntas frecuentes</h2>
       <div class="faq-list">
         <details class="faq-item">
-          <summary data-en="Can I send you a broken part without a 3D file?">¿Puedo encargarte una pieza rota si no tengo el archivo 3D?</summary>
-          <p data-en="Yes. With clear photos and the main measurements (or checking the part in person in Alcalá de Henares) I model it in CAD before printing.">Sí. Con unas fotos claras y las medidas principales (o viendo la pieza en persona en Alcalá de Henares) la dibujo en CAD antes de imprimirla.</p>
-        </details>
-
-        <details class="faq-item">
           <summary data-en="What is the difference between PLA, PETG, carbon fiber and resin?">¿Qué diferencia hay entre PLA, PETG, fibra de carbono y resina?</summary>
-          <p data-en="PLA works well for boxes, brackets and indoor figures. PETG handles impacts and moderate heat better. With PLA-CF and PETG-CF (carbon fiber) the part gains stiffness and a clean matte finish; I'll soon add enclosed-chamber ASA and ABS too. I use resin for miniatures and tiny parts.">El PLA va bien para cajas, soportes y figuras de interior. El PETG aguanta mejor golpes y calor moderado. Con PLA-CF y PETG-CF (fibra de carbono) la pieza gana rigidez y queda mate sin que apenas se vean las capas; pronto sumaré también ASA y ABS con impresora cerrada. La resina la uso para miniaturas y piezas diminutas.</p>
+          <p data-en="PLA works well for boxes, brackets and indoor figures. PETG handles impacts and moderate heat better. With PLA-CF and PETG-CF (carbon fiber) the part gains stiffness and a clean matte finish. I use resin for miniatures and tiny parts.">El PLA va bien para cajas, soportes y figuras de interior. El PETG aguanta mejor golpes y calor moderado. Con PLA-CF y PETG-CF (fibra de carbono) la pieza gana rigidez y queda mate sin que apenas se vean las capas. La resina la uso para miniaturas y piezas diminutas.</p>
         </details>
 
         <details class="faq-item">
-          <summary data-en="Which files do you accept and how long do you take?">¿Qué archivos aceptas y cuánto tardas?</summary>
-          <p data-en="If you already have a 3D model, STL, 3MF or STEP are best. I reply with a quote within 48 hours and usually have the part ready in a few days depending on size.">Si ya tienes modelo 3D, mejor en STL, 3MF o STEP. Te doy presupuesto en menos de 48 horas y suelo tener la pieza lista en pocos días según el tamaño.</p>
-        </details>
-
-        <details class="faq-item">
-          <summary data-en="Do you ship outside Alcalá de Henares?">¿Haces envíos fuera de Alcalá de Henares?</summary>
-          <p data-en="Yes. In Alcalá de Henares I hand-deliver at no extra cost, and for the rest of Madrid or Spain I ship well protected.">Sí. En Alcalá de Henares entrego en mano sin coste extra, y al resto de Madrid o de España envío por paquetería bien protegido.</p>
+          <summary data-en="How long does a part take and how is the price calculated?">¿Cuánto tarda en estar lista una pieza y de qué depende el precio?</summary>
+          <p data-en="Pricing depends on print time, material, and whether you already have the 3D model or I need to draw it. Small and medium parts are usually ready in 2 to 4 days once you approve the quote.">El precio depende del tiempo de máquina, el material y de si ya traes el modelo 3D o tengo que dibujarlo. Las piezas pequeñas o medianas suelen estar listas entre 2 y 4 días desde que confirmas el presupuesto.</p>
         </details>
       </div>
     </section>

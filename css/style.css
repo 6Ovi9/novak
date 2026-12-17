@@ -113,7 +113,7 @@ body.is-locked {
   gap: 12px;
 }
 
-.nav-link,
+.nav-link:not([hidden]),
 .footer-legal,
 .legal-back,
 .contact-direct a {
