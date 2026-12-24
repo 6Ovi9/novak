@@ -1,24 +1,31 @@
-# NOVAK3D — Web estática (`novak3d.tech`)
+# NOVAK3D — Web estática multipágina (`novak3d.tech`)
 
-Landing estática lista para GitHub Pages (sin build ni dependencias externas). Español como idioma principal (protegido frente a rastreadores como Googlebot) y detección automática de inglés en móviles configurados en inglés, con selector manual `EN`/`ES` en el pie de página sin cookies ni `localStorage`.
+Web estática ultrarrápida para GitHub Pages (sin build ni dependencias externas), en español e inglés (`EN`/`ES` sin cookies) y con analítica ligera **GoatCounter** (`https://novak3d.goatcounter.com/count`) integrada en todas las páginas.
 
-## 1. Activar GitHub Pages
+## Estructura limpia de `web/`
 
-1. El contenido de esta carpeta `web/` vive en la raíz de la rama `main` de `https://github.com/6Ovi9/novak` con dominio personalizado `novak3d.tech` (`CNAME`).
-2. En **Settings → Pages**: rama `main` / `/ (root)` y **Enforce HTTPS** activado.
+```text
+web/
+├── index.html            # Portada general (escaparate con las 4 puertas + cómo pedir + FAQ)
+├── proyectos/index.html  # Subpágina 01: Impresión 3D, Diseño CAD, PCBs y Resina
+├── repuestos/index.html  # Subpágina 02: Reparación y réplica de piezas de plástico rotas
+├── magic/index.html      # Subpágina 03: Deck Boxes Magic / TCG (desde 8,99 €) y Rol
+├── regalos/index.html    # Subpágina 04: Regalos a medida, trofeos, placas, lámparas y litofanías
+├── aviso-legal.html      # Aviso legal y privacidad
+├── 404.html              # Página de error personalizada
+├── CNAME / .nojekyll / robots.txt / sitemap.xml
+└── assets/
+    ├── brand/            # icon.svg, banner.svg, banner-movil.svg, apple-touch-icon.png, og-image.png
+    ├── catalogo/         # Fotos .webp editadas del catálogo real
+    ├── css/style.css     # Estilos compartidos
+    ├── fonts/            # Space Grotesk y JetBrains Mono locales (.woff2)
+    └── js/main.js        # Idioma, lightbox y carga diferida bajo demanda de galerías
+```
 
-## 2. Activar la galería de «Proyectos» cuando tengas las fotos
+## Galerías desplegables bajo demanda (0 bytes hasta abrir)
 
-La sección `#proyectos` y su enlace en la barra superior tienen puesto el atributo `hidden` para no mostrar huecos vacíos en producción. Cuando añadas tus fotos en `img/`:
-
-1. En `index.html`, quita `hidden` del enlace `<a class="nav-link" href="#proyectos" hidden ...>` y de `<section id="proyectos" class="section container" hidden ...>`.
-2. En las figuras de `#proyectos`:
-  - Cambiar `src="img/trabajo-N.jpg"` por el archivo `.webp` descriptivo (ej. `img/soporte-impresion-3d-pla-cf.webp`).
-  - Rellenar `alt` descriptivo (ej. `alt="Soporte técnico impreso en 3D en PLA-CF a medida"`).
-  - Rellenar `[TÍTULO DE LA PIEZA]` y `[MATERIAL · TIPO]` (ej. `PLA-CF · MECÁNICA`).
-  - Opcional: añadir `data-en="..."` en `.work-title` y `.work-tag` para su traducción al inglés.
-
-## 3. Cómo exportar las fotos (Canon 60D)
-
-1. Exporta en formato **WebP**, proporción **4:3** (**1200 × 900 px**), calidad ~80 % (**< 150–200 KB** por foto).
-2. Usa nombres de archivo descriptivos con guiones (nada de `IMG_1234.jpg`) dentro de `img/`. Mientras falte un archivo, la tarjeta muestra `FOTO PENDIENTE`.
+- Las imágenes de las galerías usan `data-src` en lugar de `src`: **no se descarga ni un solo byte de fotos al abrir la página** (~40 KB de carga inicial instantánea).
+- Solo cuando el visitante pulsa **`+ Ver fotos...`**, `assets/js/main.js` descarga esa galería en concreto (en lotes automáticos de 8 fotos, mostrando botón *«Cargar más fotos»* si en el futuro añades decenas de imágenes en una misma categoría).
+- **Cómo activar las galerías cuando termines de editar las fotos:**
+  1. Guarda tus `.webp` editados en `web/assets/catalogo/` siguiendo `../fotos/instrucciones_edicion.txt`.
+  2. Abre `web/assets/js/main.js` y en la **línea 3** cambia `const FOTOS_ACTIVAS = false;` por **`const FOTOS_ACTIVAS = true;`**. *(Para previsualizarlas antes sin activarlas en público, añade `?proyectos=1` a cualquier URL).*
