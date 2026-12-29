@@ -504,23 +504,7 @@ body.is-locked { overflow: hidden; }
   object-fit: cover;
   border-radius: 3px;
 }
-.work-placeholder {
-  display: none;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px;
-  text-align: center;
-  color: var(--text-2);
-  font-size: 0.78rem;
-}
-.work-placeholder svg {
-  width: 24px;
-  height: 24px;
-}
-.work-card.is-missing img { display: none; }
-.work-card.is-missing .work-placeholder { display: flex; }
+.work-card.is-missing { display: none; }
 .work-trigger {
   appearance: none;
   border: 0;
