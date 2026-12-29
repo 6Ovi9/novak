@@ -52,10 +52,27 @@
   };
 
   const p = params.get("lang");
-  const b = (navigator.languages?.[0] || navigator.language || "es").toLowerCase();
-  const bot = /bot|crawl|spider|slurp|google|bing|whatsapp/i.test(navigator.userAgent);
-  setLang(p === "en" || p === "es" ? p : !bot && b.startsWith("en") ? "en" : "es", false);
-  on(btn, "click", () => setLang(cur === "es" ? "en" : "es", true));
+  let robotsMeta = null;
+  const syncRobots = (en) => {
+    if (d.querySelector('meta[name="robots"][content*="noindex"]')) return;
+    if (en) {
+      if (!robotsMeta) {
+        robotsMeta = d.createElement("meta");
+        robotsMeta.name = "robots";
+        robotsMeta.content = "noindex, follow";
+        d.head.appendChild(robotsMeta);
+      }
+    } else if (robotsMeta) {
+      robotsMeta.remove();
+      robotsMeta = null;
+    }
+  };
+  setLang(p === "en" ? "en" : "es", false);
+  syncRobots(cur === "en");
+  on(btn, "click", () => {
+    setLang(cur === "es" ? "en" : "es", true);
+    syncRobots(cur === "en");
+  });
 
   // Botón "Copiar correo" con confirmación "Copiado" / "Copied"
   qa("[data-copy-email]").forEach((copyBtn) => {
