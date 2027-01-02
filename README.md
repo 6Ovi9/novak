@@ -9,7 +9,7 @@ web/
 ├── index.html            # Portada general (muestra + 4 servicios + pasos + FAQ + LocalBusiness JSON-LD)
 ├── proyectos/index.html  # Impresión 3D por encargo, modelado CAD, TFGs, PCBs, series cortas y resina
 ├── repuestos/index.html  # Reparación, copia CAD y fabricación de repuestos para piezas rotas
-├── magic/index.html      # Deck Boxes Magic / TCG (desde 8,99 €), miniaturas en resina e insertos
+├── magic/index.html      # Deck Boxes Magic / TCG (desde unos 9 €), miniaturas en resina e insertos
 ├── regalos/index.html    # Regalos en 3D: trofeos, lámparas con foto (litofanías), placas y llaveros
 ├── aviso-legal.html      # Aviso legal y privacidad (noindex, follow)
 ├── 404.html              # Página de error personalizada (noindex)
